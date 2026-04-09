@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Viabilidad Solar | Cinar Sistemas</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Calculadora de Viabilidad Solar</h1>
+        <p class="subtitle">Algoritmo I+D+i Ajustado para Pasto (HSP 3.7)</p>
+    </header>
+
+    <div class="mitos-container">
+        <div class="mito-card">
+            <strong>¿Pasto es muy frío?</strong>
+            <p>Realidad: El frío mejora la eficiencia del silicio; sus paneles rendirán más que en la costa.</p>
+        </div>
+        <div class="mito-card">
+            <strong>¿Mucha nube?</strong>
+            <p>Realidad: La radiación difusa también genera energía constante en la zona andina.</p>
+        </div>
+        <div class="mito-card">
+            <strong>¿Es muy caro?</strong>
+            <p>Realidad: Con la Ley 1715, el Gobierno financia indirectamente hasta el 50% vía impuestos.</p>
+        </div>
+    </div>
+
+    <div class="input-section">
+        <div class="form-group">
+            <label for="consumo">Consumo Mensual (kWh):</label>
+            <input type="number" id="consumo" placeholder="Ej: 1200">
+            <p class="hint">Revisa tu factura de energía; busca el dato de <strong>"Consumo del mes"</strong> medido en kWh.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="tarifa">Tarifa Cedenar ($/kWh):</label>
+            <input type="number" id="tarifa" placeholder="Ej: 950">
+            <p class="hint">Es el costo de cada kilovatio. Lo encuentras en tu recibo como <strong>"Valor Unitario"</strong> o CU.</p>
+        </div>
+
+        <button class="btn-calculate" onclick="ejecutarCalculo()">Calcular Ahorro y Viabilidad</button>
+    </div>
+
+    <div id="dashboard" class="hidden">
+        <div class="results-main">
+            <div class="res-box">
+                <small>Potencia del Sistema</small>
+                <h2 id="out-potencia">0</h2>
+                <span>kWp</span>
+            </div>
+            <div class="res-box">
+                <small>Ahorro Estimado Año</small>
+                <h2 id="out-ahorro">0</h2>
+            </div>
+            <div class="res-box highlight">
+                <small>Inversión Neta (Ley 1715)</small>
+                <h2 id="out-inversion">0</h2>
+            </div>
+            <div class="res-box">
+                <small>Retorno (ROI)</small>
+                <h2 id="out-roi">0</h2>
+                <span>años</span>
+            </div>
+        </div>
+
+        <div class="ambiental-highlight">
+            <div class="eco-header">
+                <h3>Impacto Ambiental</h3>
+                <p>Enfoque: Legado y Sostenibilidad</p>
+            </div>
+            <div class="eco-body">
+                <span id="det-eco" class="eco-value">0 Árboles</span>
+                <p class="eco-target">Público: Clientes y Comunidad</p>
+            </div>
+        </div>
+
+        <button class="btn-pdf" onclick="generarPDFPro()">DESCARGAR DIAGNÓSTICO PROFESIONAL (PDF)</button>
+        <p class="footer-note">*Inversión neta estimada restando beneficios de deducción de renta y exención de IVA según Ley 1715.</p>
+    </div>
+</div>
+
+<script src="js/codigo.js"></script>
+</body>
+</html>
